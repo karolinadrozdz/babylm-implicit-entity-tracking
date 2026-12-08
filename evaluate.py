@@ -61,11 +61,10 @@ def evaluate(name, items, batch_size, device, revision=None):
 
 
 def summary(rows):
-    """Accuracy per level, the SCORE (mean over levels) and, for reference, the mean over items."""
+    """Accuracy per level and the score (mean over levels)."""
     levels = {f"C{c}": sum(r["accuracy"] for r in rows if r["complexity"] == c) /
               sum(r["complexity"] == c for r in rows) for c in LEVELS}
-    return dict(score=sum(levels.values()) / len(levels), levels=levels,
-                item_mean=sum(r["accuracy"] for r in rows) / len(rows), n_items=len(rows))
+    return dict(score=sum(levels.values()) / len(levels), levels=levels, n_items=len(rows))
 
 
 def main():
